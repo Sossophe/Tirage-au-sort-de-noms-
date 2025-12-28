@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de classe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #312e81;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #4338ca;
+        }
+
+        .btn-purple {
+            background: #9333ea;
+            color: white;
+        }
+
+        .btn-purple:hover:not(:disabled) {
+            background: #7e22ce;
+        }
+
+        .btn-green {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-green:hover:not(:disabled) {
+            background: #15803d;
+        }
+
+        .btn-orange {
+            background: #ea580c;
+            color: white;
+        }
+
+        .btn-orange:hover:not(:disabled) {
+            background: #c2410c;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .group-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .info {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .tab.active {
+            color: #4f46e5;
+            border-bottom-color: #4f46e5;
+        }
+
+        .tab:hover {
+            color: #4f46e5;
+        }
+
+        .student-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .student-item:hover {
+            background: #f3f4f6;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #dc2626;
+            cursor: pointer;
+            padding: 5px;
+            font-size: 20px;
+        }
+
+        .btn-delete:hover {
+            color: #991b1b;
+        }
+
+        .groups-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .group {
+            background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #c7d2fe;
+        }
+
+        .group h3 {
+            color: #312e81;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .group ul {
+            list-style: none;
+        }
+
+        .group li {
+            background: white;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .random-selection {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .selected-student {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef2f2 100%);
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid #fed7aa;
+        }
+
+        .selected-student p:first-child {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .selected-student p:last-child {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ea580c;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #6b7280;
+            padding: 40px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gestionnaire de classe</h1>
+        
+        <div class="card">
+            <div class="input-group">
+                <input type="text" id="studentInput" placeholder="Nom de l'élève" />
+                <button class="btn-primary" onclick="addStudent()">➕ Ajouter</button>
+            </div>
+
+            <div class="controls">
+                <button class="btn-purple" onclick="shuffleStudents()">🔀 Mélanger la liste</button>
+                
+                <div class="group-input">
+                    <input type="number" id="groupCount" value="2" min="2" max="10" />
+                    <button class="btn-green" onclick="createGroups()">👥 Créer groupes</button>
+                </div>
+
+                <button class="btn-orange" onclick="selectRandomStudent()">✓ Sélectionner un élève</button>
+            </div>
+
+            <div class="info">
+                Total: <span id="studentCount">0</span> élève<span id="plural">s</span>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('list')">Liste des élèves</button>
+                <button class="tab" onclick="showTab('groups')">Groupes</button>
+                <button class="tab" onclick="showTab('random')">Sélection aléatoire</button>
+            </div>
+
+            <div id="listTab" class="tab-content">
+                <div class="student-list" id="studentList">
+                    <div class="empty-state">
+                        Aucun élève dans la liste. Ajoutez-en un pour commencer !
+                    </div>
+                </div>
+            </div>
+
+            <div id="groupsTab" class="tab-content hidden">
+                <div class="groups-container" id="groupsContainer">
+                    <div class="empty-state">
+                        Cliquez sur "Créer groupes" pour répartir les élèves.
+                    </div>
+                </div>
+            </div>
+
+            <div id="randomTab" class="tab-content hidden">
+                <div class="random-selection" id="randomSelection">
+                    <div class="empty-state">
+                        Cliquez sur "Sélectionner un élève" pour choisir aléatoirement.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let students = [];
+        let currentTab = 'list';
+
+        document.getElementById('studentInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addStudent();
+            }
+        });
+
+        function addStudent() {
+            const input = document.getElementById('studentInput');
+            const name = input.value.trim();
+            
+            if (name) {
+                students.push(name);
+                input.value = '';
+                updateStudentList();
+                updateCount();
+            }
+        }
+
+        function removeStudent(index) {
+            students.splice(index, 1);
+            updateStudentList();
+            updateCount();
+        }
+
+        function shuffleStudents() {
+            students = students.sort(() => Math.random() - 0.5);
+            updateStudentList();
+        }
+
+        function createGroups() {
+            if (students.length === 0) return;
+            
+            const groupCount = parseInt(document.getElementById('groupCount').value) || 2;
+            const shuffled = [...students].sort(() => Math.random() - 0.5);
+            const groups = Array.from({ length: groupCount }, () => []);
+            
+            shuffled.forEach((student, index) => {
+                groups[index % groupCount].push(student);
+            });
+            
+            displayGroups(groups);
+            showTab('groups');
+        }
+
+        function selectRandomStudent() {
+            if (students.length === 0) return;
+            
+            const randomIndex = Math.floor(Math.random() * students.length);
+            const selected = students[randomIndex];
+            
+            displayRandomSelection(selected);
+            showTab('random');
+        }
+
+        function updateStudentList() {
+            const listContainer = document.getElementById('studentList');
+            
+            if (students.length === 0) {
+                listContainer.innerHTML = '<div class="empty-state">Aucun élève dans la liste. Ajoutez-en un pour commencer !</div>';
+                return;
+            }
+            
+            listContainer.innerHTML = students.map((student, index) => `
+                <div class="student-item">
+                    <span class="student-name">${index + 1}. ${student}</span>
+                    <button class="btn-delete" onclick="removeStudent(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function displayGroups(groups) {
+            const container = document.getElementById('groupsContainer');
+            
+            container.innerHTML = groups.map((group, index) => `
+                <div class="group">
+                    <h3>Groupe ${index + 1}</h3>
+                    <ul>
+                        ${group.map(student => `<li>${student}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function displayRandomSelection(student) {
+            const container = document.getElementById('randomSelection');
+            
+            container.innerHTML = `
+                <div class="selected-student">
+                    <p>Élève sélectionné :</p>
+                    <p>${student}</p>
+                </div>
+            `;
+        }
+
+        function updateCount() {
+            document.getElementById('studentCount').textContent = students.length;
+            document.getElementById('plural').textContent = students.length > 1 ? 's' : '';
+        }
+
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            currentTab = tabName;
+        }
+    </script>
+</body>
+</html>
